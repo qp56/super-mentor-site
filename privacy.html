@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Super Mentor Datenschutz</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE formal and calm: a legal text that reads like the app talks, plain and honest
    IDEA the app's own night screen: near-black, off-white type, one muted lavender
-   PICTURE a route of where data goes: iPhone, our server in Frankfurt, AI services, with purchases branching off
+   PICTURE a route of where data goes: iPhone, our server in Ireland, AI services, with purchases branching off
    COLOUR ground near-black (paper white by day), ink off-white, lavender accent, faint lavender fields
-   TYPE Inter throughout, weights for hierarchy
+   TYPE the device's own system font, weights for hierarchy; nothing is loaded from other servers
    LAYOUT title and language switch on top, route full width under it, then one calm column of sections */
 :root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#0d0c10);--ink:light-dark(#15141a,#ece9e3);--soft:light-dark(#55525e,#a8a4b0);--line:light-dark(#dcd8e4,#2a2733);--lav:light-dark(#6650b8,#b9a9ee);--field:light-dark(#ebe7f5,#17151d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1080px;margin:0 auto}
 .text{max-width:720px}
@@ -55,6 +53,13 @@ td:first-child{font-weight:600;white-space:nowrap}
 ul.plain{padding-left:20px;margin:0 0 12px}
 ul.plain li{margin-bottom:6px}
 a{color:var(--lav)}
+.consent{background:var(--field);border-radius:18px;padding:20px;margin:14px 0 18px;max-width:420px}
+.consent b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+.consent p{margin:0 0 14px}
+.consent .btn{display:block;text-align:center;border-radius:999px;padding:10px 14px;font-weight:600;margin-top:8px;border:1px solid var(--line)}
+.consent .btn.primary{background:var(--lav);color:var(--bg);border-color:var(--lav)}
+.consent small{display:block;text-align:center;color:var(--soft);font-size:14px;margin-top:12px}
+.consent small span{color:var(--lav)}
 footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:48px;padding-top:18px}
 [hidden]{display:none!important}
 @media(max-width:700px){.route{grid-template-columns:minmax(0,1fr);gap:18px}.route:before{left:8px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--lav),color-mix(in srgb,var(--lav) 35%,transparent))}.stop{padding:0 0 0 34px}.side{flex-direction:column;gap:4px}}
@@ -70,24 +75,24 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-
 <main data-lang="de">
 <div class="band wrap">
   <h1>Datenschutzerklärung</h1>
-  <p class="lead">Für die App „Super Mentor AI: Life Coach“. Stand: 6. Dezember 2026.</p>
+  <p class="lead">Für die App „Super Mentor AI: Life Coach“ und diese Website. Stand: 10. Dezember 2026.</p>
   <ul class="short">
-    <li>Was du in der App schreibst und sagst, speichern wir auf Servern in Frankfurt, damit dein Mentor dich kennt.</li>
-    <li>Für jede Antwort geht das Nötige an KI-Dienste, die es nur dafür verarbeiten.</li>
+    <li>Was du in der App schreibst und sagst, speichern wir auf Servern in Irland (EU), damit dein Mentor dich kennt.</li>
+    <li>Für jede Antwort geht das Nötige an OpenAI und ElevenLabs in den USA, aber erst, wenn du in der App zugestimmt hast.</li>
     <li>Keine Werbung, kein Tracking, kein Verkauf deiner Daten.</li>
-    <li>Du kannst alles in der App ansehen, ändern, exportieren und mit deinem Konto löschen.</li>
+    <li>Erinnerungen, Ziele und Gespräche kannst du in der App löschen, alles exportieren und mit deinem Konto löschen.</li>
   </ul>
   <div class="route" aria-label="Wohin deine Daten gehen">
-    <div class="stop"><b>Dein iPhone</b><span>Diktat auf dem Gerät, Benachrichtigungen lokal geplant</span></div>
-    <div class="stop hub"><b>Unser Server</b><span>Supabase in Frankfurt: Konto, Gespräche, Erinnerungen, Ziele</span></div>
-    <div class="stop"><b>KI-Dienste</b><span>über Vercel AI Gateway: OpenAI für Text und Zuhören, ElevenLabs für die Stimme</span></div>
+    <div class="stop"><b>Dein iPhone</b><span>Diktat auf dem Gerät oder über Apple, Benachrichtigungen lokal geplant, Anrufe direkt über das KI-Gateway</span></div>
+    <div class="stop hub"><b>Unser Server</b><span>Supabase in Irland (EU): Konto, Gespräche, Erinnerungen, Ziele</span></div>
+    <div class="stop"><b>KI-Dienste</b><span>erst nach deiner Zustimmung, über das AI Gateway von Vercel: OpenAI für Text und Zuhören, ElevenLabs für die Stimme</span></div>
   </div>
-  <div class="side"><b>Käufe</b><span>Apple wickelt die Zahlung ab, RevenueCat meldet uns nur, ob dein Abo aktiv ist.</span></div>
+  <div class="side"><b>Käufe</b><span>Apple wickelt die Zahlung ab; RevenueCat meldet uns, was du gekauft hast, wann und zu welchem Preis.</span></div>
 </div>
 
 <div class="band wrap"><div class="text">
   <h2>1. Verantwortlicher</h2>
-  <p>Verantwortlich für die Verarbeitung deiner Daten in der App ist:<br>
+  <p>Verantwortlich für die Verarbeitung deiner Daten in der App und auf dieser Website ist:<br>
   FG Advisory FZ-LLC<br>
   FDRK6373 Compass Building, Al Shohada Road<br>
   Al Hamra Industrial Zone-FZ<br>
@@ -97,97 +102,125 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-
 
   <h2>2. Welche Daten wir verarbeiten und wozu</h2>
   <h3>Konto</h3>
-  <p>Beim ersten Start legt die App ein anonymes Konto mit einer zufälligen Kennung an. Du brauchst dafür weder Namen noch E-Mail-Adresse. Meldest du dich mit Apple an, erhalten wir von Apple eine Kennung und die E-Mail-Adresse, die du dabei freigibst; auf Wunsch ist das eine Weiterleitungsadresse von Apple. So bleiben deine Daten bei dir, auch auf einem neuen Gerät.</p>
+  <p>Beim ersten Start legt die App ein anonymes Konto mit einer zufälligen Kennung an. Du brauchst dafür weder Namen noch E-Mail-Adresse. Meldest du dich mit Apple an, gibt Apple uns eine Kennung, an der wir dein Konto wiedererkennen; so bleiben deine Daten bei dir, auch auf einem neuen Gerät. Die App fragt dabei weder nach deinem Namen noch nach deiner E-Mail-Adresse; nur falls Apple trotzdem eine E-Mail-Adresse mitschickt, steht sie bei deinem Konto. Zu deinem Konto ist außerdem gespeichert, wie du angemeldet bist, wann es angelegt wurde und wann du dich zuletzt angemeldet hast.</p>
   <h3>Was du deinem Mentor erzählst</h3>
-  <p>Dein Name und deine Antworten beim Einrichten (dein Ziel, deine Lage, was dir im Weg steht), die Köpfe und Einstellungen deines Mentors, deine Gespräche und ihre Zusammenfassungen, Ziele, Reflexionen, Missionen und dein Fortschritt (Serie, XP, Level). Aus Gesprächen merkt sich der Mentor Erinnerungen; was er nur vermutet, ist als Vermutung gekennzeichnet, nie als Tatsache. Damit er zu einer Frage die passenden Erinnerungen findet, berechnen wir aus ihrem Text eine Zahlenreihe (ein sogenanntes Embedding). Das alles ist die Kernfunktion der App: ein Mentor, der dich und deine Ziele kennt.</p>
+  <p>Dein Name und deine Antworten beim Einrichten (dein Ziel, deine Lage, was dir im Weg steht), die Köpfe, Einstellungen und Stimme deines Mentors, deine Gespräche und ihre Zusammenfassungen, Ziele, Reflexionen, Missionen und dein Fortschritt (Serie, XP, Level). Aus Gesprächen merkt sich der Mentor Erinnerungen; was er nur vermutet, etwa ein Muster in deinem Verhalten, ist als Vermutung gekennzeichnet, nie als Tatsache. Darauf baut er persönliche Antworten, Missionen, Reflexionsfragen und Benachrichtigungstexte. Die DSGVO nennt das Profiling; Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung für dich trifft dabei kein Automat. Damit dein Mentor zu einer Frage die passenden Erinnerungen findet, berechnen wir aus ihrem Text eine Zahlenreihe (ein sogenanntes Embedding). Ebenso berechnen wir eine aus deiner Frage und aus deinen Zielen, um passende Erinnerungen und Gedanken der Köpfe zu finden; diese speichern wir nicht. Das alles ist die Kernfunktion der App: ein Mentor, der dich und deine Ziele kennt.</p>
   <h3>Sensible Themen</h3>
-  <p>Was du erzählst, kann deine Gesundheit, deinen Glauben oder andere besonders geschützte Bereiche berühren. Solche Angaben verarbeiten wir nur, weil und soweit du sie selbst teilst, und nur, um dir zu antworten und dich weiter zu begleiten. Du entscheidest, was du erzählst, und kannst es jederzeit löschen.</p>
-  <h3>Sprache</h3>
-  <p>Das Diktat über die Mikrofon-Taste wandelt deine Sprache mit Apples Spracherkennung in Text um, auf dem Gerät, wo dein iPhone das unterstützt, sonst über Apples Server. In Sprachanrufen geht deine Stimme live über das KI-Gateway an OpenAI; die Antwort geht als Text an ElevenLabs, das sie spricht. Aufnahmen speichern wir nicht, nur die Mitschrift des Gesprächs.</p>
+  <p>Was du erzählst, kann deine Gesundheit, deinen Glauben oder andere besonders geschützte Bereiche berühren. Solche Angaben verarbeiten wir nur mit deiner ausdrücklichen Einwilligung, die du in der App gibst (Abschnitt 4), und nur, um dir zu antworten und dich weiter zu begleiten. Du entscheidest, was du erzählst. Gespräche, Erinnerungen und Ziele kannst du jederzeit einzeln löschen. Löschst du ein Gespräch, bleiben Erinnerungen, die dein Mentor daraus gelernt hat, bestehen, bis du sie unter Mind löschst. Deine Antworten beim Einrichten und deine Antworten auf Reflexionsfragen kannst du in der App nicht einzeln löschen; das tun wir auf Wunsch per E-Mail, und mit deinem Konto verschwinden sie ganz.</p>
+  <h3>Sprache und Anrufe</h3>
+  <p>Das Diktat über die Mikrofon-Taste wandelt deine Sprache mit Apples Spracherkennung in Text um, auf dem Gerät, wo dein iPhone das unterstützt, sonst über Apples Server; dann verarbeitet Apple sie nach seiner eigenen Datenschutzrichtlinie. In Sprachanrufen verbindet sich die App direkt mit dem AI Gateway von Vercel: Deine Stimme geht live an OpenAI, die Antworten deines Mentors gehen als Text an ElevenLabs, das sie spricht (Abschnitt 3). Bei der Hörprobe beim Einrichten spricht ElevenLabs eine Begrüßung mit deinem Vornamen. Aufnahmen speichern wir nicht, nur die Mitschrift des Gesprächs. Das Mikrofon nutzt die App nur, wenn du es in iOS freigibst.</p>
   <h3>Benachrichtigungen</h3>
-  <p>Benachrichtigungen plant die App auf deinem iPhone. Ihre Texte schreibt unser Server einmal am Tag für die nächsten sieben Tage, anhand deiner Ziele und Erinnerungen. Du kannst sie in der App oder in den iOS-Einstellungen abschalten.</p>
-  <h3>Abo</h3>
-  <p>Bezahlt wird über Apple; deine Zahlungsdaten sehen wir nicht. RevenueCat verwaltet den Abo-Status für uns und erhält dafür deine Konto-Kennung und die Kaufdaten von Apple. Wir speichern, ob Pro aktiv ist, welches Abo du hast, bis wann es läuft und ob es ein Testkauf war.</p>
-  <h3>Nutzungszähler</h3>
-  <p>Für die Grenzen des kostenlosen Zugangs zählen wir deine Anfragen: Art (zum Beispiel Chat oder Anruf), verwendetes KI-Modell, Menge und Zeitpunkt.</p>
+  <p>Benachrichtigungen plant die App auf deinem iPhone, wenn du sie in iOS erlaubst. Ihre Texte schreibt unser Server einmal am Tag für die nächsten sieben Tage, anhand deiner Ziele, Zusagen, Missionen, Reflexionsfragen und der Zusammenfassungen eurer letzten Gespräche, und speichert sie in deinem Konto; Texte, die älter als 30 Tage sind, löscht er, sobald er neue schreibt. Sie können deinen Vornamen und deine Vorhaben nennen und erscheinen je nach deinen iOS-Einstellungen auf dem Sperrbildschirm. Darum weisen wir die KI an, darin nichts zu Gesundheit, Beziehungen oder Geld zu erwähnen. Du kannst sie in der App oder in den iOS-Einstellungen abschalten.</p>
+  <h3>Abo und Käufe</h3>
+  <p>Bezahlt wird über Apple; deine Zahlungsdaten sehen wir nicht. RevenueCat verwaltet Abos und nachgekaufte Gesprächszeit für uns und erhält dafür deine Konto-Kennung und die Kaufdaten von Apple. Die App schickt RevenueCat außerdem technische Angaben: eine Gerätekennung, die Apple allen Apps eines Anbieters auf deinem iPhone gleich gibt, Gerätemodell, iOS- und App-Version, deine Spracheinstellungen und das Land deines App-Store-Kontos; dabei fällt auch deine IP-Adresse an. RevenueCat wertet die Kaufdaten auch für Übersichten aus, die nur wir sehen.</p>
+  <p>Zu jedem Kauf meldet RevenueCat uns das Produkt, den Kaufzeitpunkt, die Laufzeit, die Transaktionsnummer des App Store, den Preis und den Anteil von Steuer und Apple-Provision. Wir speichern, ob Pro aktiv ist, welches Abo du hast, wann du es gekauft hast, bis wann es läuft und ob es ein Testkauf war. Aus Preis, Steuer und Provision berechnen wir deine Gesprächszeit; den Preis selbst speichern wir nicht. Kaufst du Minuten nach, speichern wir das Paket, die Transaktionsnummer von Apple, den gutgeschriebenen Betrag, den Zeitpunkt, ob es ein Testkauf war und ob Apple den Kauf erstattet hat. Bei jedem Kauf gibt die App Apple deine zufällige Konto-Kennung mit, damit der Kauf deinem Konto zugeordnet werden kann; Apple speichert sie bei deinem Kauf.</p>
+  <h3>Gesprächszeit</h3>
+  <p>Jeder Aufruf eines KI-Modells kostet uns Geld. Darum speichern wir für jedes Konto, ob kostenlos oder mit Pro, zu jedem Aufruf die Art (zum Beispiel Chat, Beirat, Anruf, Erinnerungen oder Benachrichtigungstexte), das verwendete Modell, die Menge, den Zeitpunkt und was er uns gekostet hat. Daraus rechnen wir deine Gesprächszeit: kostenlos ein kleines Kontingent pro Woche, mit Pro pro Abrechnungszeitraum einen Anteil dessen, was dein Abo uns nach Steuern und Apples Provision einbringt, dazu nachgekaufte Minuten. Dafür speichern wir zu deinem Konto Beginn und Ende des Zeitraums, dein Kontingent, was davon verbraucht ist, dein Guthaben aus nachgekauften Minuten und ob du Pro hast. Außerdem begrenzen wir damit zum Schutz vor Missbrauch, wie viele Anrufe und Hörproben am Tag möglich sind.</p>
   <h3>Absturzberichte</h3>
-  <p>Stürzt die App ab oder hängt sie, übergibt iOS ihr beim nächsten Start einen Bericht (Apple MetricKit), den sie an unseren Server schickt: App- und iOS-Version, Gerätemodell und die betroffenen Programmstellen. Inhalte deiner Gespräche stehen darin nicht. Wir nutzen sie, um Fehler zu finden und zu beheben.</p>
+  <p>Stürzt die App ab oder hängt sie, übergibt iOS ihr beim nächsten Start einen Bericht (Apple MetricKit), den sie an unseren Server schickt: Zeitpunkt, Art des Fehlers, App- und iOS-Version, Gerätemodell, die betroffenen Programmstellen und weitere technische Angaben von Apple, etwa Region-Einstellung und Stromsparmodus. Inhalte deiner Gespräche stehen darin nicht. Wir speichern ihn zu deinem Konto und nutzen ihn, um Fehler zu finden und zu beheben. Bis er unseren Server erreicht, liegt er auf deinem iPhone.</p>
   <h3>Server-Protokolle</h3>
-  <p>Bei jedem Zugriff auf unseren Server fallen technisch deine IP-Adresse, der Zeitpunkt und die aufgerufene Funktion an. Sie dienen dem Betrieb und der Sicherheit und werden nach kurzer Zeit automatisch gelöscht.</p>
+  <p>Bei jedem Zugriff auf unseren Server protokolliert Supabase technisch deine IP-Adresse, den ungefähren Standort, der sich daraus ergibt (etwa Land und Stadt), die Angaben zu App und Gerät aus der Anfrage, den Zeitpunkt und die aufgerufene Funktion, bei Anmeldungen auch deine Konto-Kennung und, falls vorhanden, deine E-Mail-Adresse. Diese Protokolle dienen dem Betrieb und der Sicherheit. Supabase löscht sie automatisch nach der Frist, die unser Tarif vorsieht, derzeit nach einem Tag. Für deine Anmeldung speichert Supabase außerdem die IP-Adresse und die Geräteangabe deiner aktuellen Sitzung, solange sie besteht; mit deinem Konto wird beides gelöscht. Die App schickt außerdem die Zeitzone deines iPhones und ihre Sprache mit, damit dein Tag richtig zählt und dein Mentor in deiner Sprache antwortet; gespeichert wird davon nur die Sprache im Nachweis deiner Zustimmung (Abschnitt 4).</p>
+  <h3>Auf deinem iPhone</h3>
+  <p>Damit die App sofort startet, speichert sie auf deinem iPhone eine Kopie deines Mentors und deiner Antworten beim Einrichten, deine Einstellungen, die Texte der geplanten Benachrichtigungen, noch nicht gesendete Absturzberichte und deine Anmeldung (im Schlüsselbund). Löschst du dein Konto, entfernt die App deinen Mentor, deine Antworten und die Benachrichtigungstexte vom Gerät. Eine Datei, die du exportierst, legt die App in einem temporären Ordner ab, den iOS von selbst aufräumt.</p>
+  <h3>Was freiwillig ist</h3>
+  <p>Gesetzlich musst du uns nichts angeben. Ohne deine Zustimmung und ohne deine Nachrichten kann dein Mentor nicht antworten; dein Name und die Antworten beim Einrichten sind freiwillig, ohne sie sind seine Antworten nur weniger persönlich.</p>
 
   <h2>3. Wie die Antworten der KI entstehen</h2>
-  <p>Die App selbst spricht nicht mit einer KI. Sie schickt deine Nachricht an unseren Server. Der stellt dazu zusammen, was dein Mentor für eine gute Antwort braucht (passende Erinnerungen, deine Ziele, den bisherigen Verlauf), und sendet es über das AI Gateway von Vercel an OpenAI. Die Antwort kommt zu dir zurück und wird in deinem Konto gespeichert. Auf demselben Weg entstehen Zusammenfassungen, Erinnerungen, Reflexionsfragen, Missionen und die Texte der Benachrichtigungen.</p>
-  <p>Die KI-Dienste verarbeiten diese Daten nur, um die jeweilige Antwort zu erzeugen. Unsere Anfragen an OpenAI sind so gestellt, dass OpenAI die Antworten nicht zum späteren Abruf speichert. Nach eigenen Angaben nutzt OpenAI Daten, die über seine Schnittstelle kommen, nicht zum Training seiner Modelle und bewahrt sie höchstens 30 Tage zur Erkennung von Missbrauch auf.</p>
+  <p>Bei geschriebenen Nachrichten spricht die App nicht selbst mit einer KI. Sie schickt deine Nachricht an unseren Server. Der stellt dazu zusammen, was dein Mentor für eine gute Antwort braucht (passende Erinnerungen, deine Ziele, den bisherigen Verlauf), und sendet es über das AI Gateway von Vercel an OpenAI. Die Antwort kommt zu dir zurück und wird in deinem Konto gespeichert. Auf demselben Weg entstehen Zusammenfassungen, Erinnerungen, Reflexionsfragen, Missionen, die ersten Worte deines Mentors nach dem Einrichten und die Texte der Benachrichtigungen; für all das ist OpenAI der einzige KI-Dienst. Auch die Embeddings berechnet unser Server über das Gateway mit einem Modell von OpenAI.</p>
+  <p>In Sprachanrufen holt die App bei unserem Server Zugänge, die nach wenigen Minuten verfallen, und verbindet sich damit direkt mit dem AI Gateway von Vercel; Vercel sieht dabei die IP-Adresse deines iPhones. Was dein Mentor für den Anruf wissen muss, stellt auch hier unser Server zusammen: deinen Namen, dein Ziel und deine Lage, deine Ziele und Zusagen, passende Erinnerungen, Zusammenfassungen eurer letzten Gespräche und die letzten Nachrichten des Chats, aus dem du anrufst. Die App schickt diese Anweisungen über das Gateway an OpenAI, dazu live deine Stimme. OpenAI hört zu, schreibt das Gesagte als Text mit und antwortet. Die Antwort schickt die App als Text über das Gateway an ElevenLabs, das sie spricht. Deine Stimme selbst erhält ElevenLabs nicht.</p>
+  <p><b>Vercel</b> leitet die Anfragen weiter. Nach eigenen Angaben bewahrt das AI Gateway ihre Inhalte nicht auf; technische Angaben wie Modell, Menge, Kosten und Dauer bewahrt Vercel bis zu 30 Tage auf.</p>
+  <p><b>OpenAI:</b> Unsere Anfragen sind so gestellt, dass OpenAI die Antworten nicht zum späteren Abruf speichert. Nach eigenen Angaben nutzt OpenAI Daten, die über seine Schnittstelle kommen, nicht zum Training seiner Modelle und bewahrt sie bis zu 30 Tage zur Erkennung von Missbrauch auf, länger nur, wenn ein Gesetz es verlangt oder es zum Schutz vor Missbrauch nötig ist.</p>
+  <p><b>ElevenLabs</b> erhält nur Text, den es sprechen soll: in Anrufen die Antworten deines Mentors, in denen dein Vorname und Dinge stehen können, die du erzählt hast, und bei der Hörprobe beim Einrichten die Begrüßung mit deinem Vornamen. Die Sprachausgabe läuft über Vercels eigenen Zugang zu ElevenLabs, nicht über einen Vertrag zwischen uns und ElevenLabs. ElevenLabs verarbeitet diese Texte darum als Anbieter von Vercel nach seinen eigenen Bedingungen und seiner <a href="https://elevenlabs.io/privacy-policy">Datenschutzerklärung</a>. Danach kann ElevenLabs Texte und erzeugte Sprache speichern und zur Verbesserung seiner Dienste und Modelle nutzen; dass es das mit unseren Anfragen nicht tut, können wir derzeit nicht zusichern.</p>
 
-  <h2>4. Dienstleister</h2>
-  <p>Diese Dienstleister verarbeiten Daten in unserem Auftrag und nach unseren Weisungen (Art. 28 DSGVO). Apple handelt beim App Store, bei der Zahlung und bei der Anmeldung mit Apple in eigener Verantwortung nach seiner Datenschutzrichtlinie.</p>
+  <h2>4. Deine Zustimmung zur Nutzung von KI</h2>
+  <p>Bevor zum ersten Mal etwas von dir an die KI-Dienste geht, fragt dich die App auf einem eigenen Bildschirm. Beim Einrichten kommt er nach der Wahl deines Mentors und vor der ersten Frage zu dir; hast du die App schon vorher genutzt, erscheint er beim nächsten Start. Er sieht so aus:</p>
+  <div class="consent" role="group" aria-label="Der Bildschirm in der App">
+    <b>Dein Mentor nutzt KI</b>
+    <p>Was du ihm schreibst und sagst, auch Sensibles wie Gesundheit, geht an OpenAI und ElevenLabs in den USA, damit er antworten kann.</p>
+    <span class="btn primary">Zustimmen</span>
+    <span class="btn">Nicht jetzt</span>
+    <small>Jederzeit widerrufbar · <span>Datenschutz</span></small>
+  </div>
+  <p>Mit „Zustimmen“ gibst du zweierlei: deine ausdrückliche Einwilligung, dass wir auch besonders geschützte Angaben wie deine Gesundheit verarbeiten, wenn du sie deinem Mentor erzählst (Art. 9 Abs. 2 lit. a DSGVO), und deine Erlaubnis, deine Angaben dafür über Vercel an OpenAI und ElevenLabs zu geben, wie Abschnitt 3 es beschreibt. Ob du zustimmst, entscheidest du frei. Tippst du „Nicht jetzt“, geht nichts an die KI-Dienste, und die App sagt dir: „Ohne Zustimmung kann dein Mentor nicht antworten. Es wurde nichts gesendet.“ Mit „Zurück“ kommst du wieder zur Frage. Die KI ist der Kern der App: Ohne deine Zustimmung lehnt unser Server jede Anfrage ab, die etwas an die KI-Dienste schicken würde.</p>
+  <p>Wir bewahren einen Nachweis deiner Zustimmung auf: welche Fassung des Textes du gesehen hast, wann du zugestimmt hast, in welcher Sprache die App ihn gezeigt hat und die Version der App. Er bleibt, solange dein Konto besteht.</p>
+  <p><b>Widerrufen</b> kannst du deine Zustimmung jederzeit in der App unter Mind → Datenschutz → „KI-Zustimmung widerrufen“ oder per E-Mail an uns. Ohne deine Zustimmung kann dein Mentor nicht arbeiten, und Daten, die auf ihr beruhen, müssen wir löschen. Darum löscht der Widerruf dein Konto mit allen Daten. Vorher bietet dir die App an, deine Daten zu exportieren („Erst meine Daten exportieren“); „Widerrufen und löschen“ löscht dann alles, „Abbrechen“ lässt alles, wie es ist. Was bis zum Widerruf geschehen ist, bleibt rechtmäßig (Art. 7 Abs. 3 DSGVO). Ein Abo bei Apple endet damit nicht; kündigen kannst du es in den Einstellungen deines Apple Accounts.</p>
+
+  <h2>5. Dienstleister</h2>
+  <p>Supabase, Vercel und RevenueCat verarbeiten Daten in unserem Auftrag und nach unseren Weisungen (Art. 28 DSGVO). OpenAI und ElevenLabs erreichen wir über Vercel; für die Daten, die dabei an sie gehen, gelten ihre eigenen Nutzungs- und Datenschutzbedingungen (Abschnitt 3). Apple handelt beim App Store, bei der Zahlung, bei der Anmeldung mit Apple und bei der Spracherkennung für das Diktat in eigener Verantwortung nach seiner Datenschutzrichtlinie.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Anbieter</th><th>Wofür</th><th>Sitz</th></tr></thead>
     <tbody>
-      <tr><td>Supabase</td><td>Datenbank, Anmeldung, Server-Funktionen</td><td>USA, Server in Frankfurt</td></tr>
-      <tr><td>Vercel</td><td>KI-Gateway, leitet Anfragen an die KI-Dienste weiter</td><td>USA</td></tr>
-      <tr><td>OpenAI</td><td>Antworten, Zuhören in Anrufen, Embeddings</td><td>USA</td></tr>
-      <tr><td>ElevenLabs</td><td>Stimme in Anrufen und in der Hörprobe beim Einrichten</td><td>USA</td></tr>
-      <tr><td>RevenueCat</td><td>Abo-Verwaltung</td><td>USA</td></tr>
-      <tr><td>Apple</td><td>App Store, Zahlung, Anmeldung mit Apple, Spracherkennung, Absturzberichte</td><td>Irland, USA</td></tr>
+      <tr><td>Supabase</td><td>Datenbank, Anmeldung, Server-Funktionen</td><td>Singapur, USA; Server in Irland (EU)</td></tr>
+      <tr><td>Vercel</td><td>KI-Gateway: leitet Anfragen an OpenAI und ElevenLabs weiter; in Anrufen verbindet sich dein iPhone direkt damit</td><td>USA</td></tr>
+      <tr><td>OpenAI</td><td>Antworten, Zusammenfassungen, Erinnerungen, Benachrichtigungstexte, Embeddings, Zuhören in Anrufen</td><td>USA</td></tr>
+      <tr><td>ElevenLabs</td><td>Stimme in Anrufen und bei der Hörprobe beim Einrichten</td><td>USA</td></tr>
+      <tr><td>RevenueCat</td><td>Abos und nachgekaufte Gesprächszeit</td><td>USA</td></tr>
+      <tr><td>Apple</td><td>App Store, Zahlung, Anmeldung mit Apple, Spracherkennung beim Diktat, Absturzberichte</td><td>Irland, USA</td></tr>
     </tbody>
   </table></div>
 
-  <h2>5. Übermittlung in Drittländer</h2>
-  <p>Deine Daten liegen auf Servern in Frankfurt. Wir selbst sitzen in den Vereinigten Arabischen Emiraten und greifen von dort darauf zu, soweit Betrieb und Support es erfordern. Einige Dienstleister sitzen in den USA. Wir stützen die Übermittlung auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und sonst auf die Standardvertragsklauseln der EU-Kommission (Art. 46 DSGVO).</p>
+  <h2>6. Übermittlung in Drittländer</h2>
+  <p>Deine Daten liegen in einer Datenbank von Supabase in Irland (EU); die Server-Funktionen, die die App aufruft, laufen ebenfalls dort. Supabase selbst sitzt in Singapur, mit Support aus den USA; Vercel, OpenAI, ElevenLabs und RevenueCat sitzen in den USA. Die KI-Dienste können deine Anfragen auch in anderen Ländern verarbeiten, denn Vercel wählt das Rechenzentrum je nach Verfügbarkeit. Wir stützen Übermittlungen in die USA auf den Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und sonst, wie auch bei Supabase in Singapur, auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Standardvertragsklauseln schicken wir dir auf Anfrage.</p>
+  <p>Wir selbst sitzen in den Vereinigten Arabischen Emiraten und greifen von dort auf deine Daten zu, soweit Betrieb und Support es erfordern. Für die Emirate gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Dort greifen nur wir selbst als Verantwortliche zu, und auch dort gilt für uns die DSGVO.</p>
 
-  <h2>6. Rechtsgrundlagen</h2>
+  <h2>7. Rechtsgrundlagen</h2>
   <ul class="plain">
-    <li><b>Vertrag</b> (Art. 6 Abs. 1 lit. b DSGVO): die App und ihre Funktionen, dein Konto, dein Abo.</li>
-    <li><b>Einwilligung</b> (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO): besonders geschützte Angaben, die du selbst teilst; Mikrofon und Benachrichtigungen, die du in iOS freigibst. Du kannst eine Einwilligung jederzeit für die Zukunft widerrufen, etwa indem du die Angaben löschst oder die Freigabe in iOS entziehst.</li>
-    <li><b>Berechtigtes Interesse</b> (Art. 6 Abs. 1 lit. f DSGVO): Absturzberichte, Server-Protokolle, Sicherheit und Schutz vor Missbrauch.</li>
-    <li><b>Rechtliche Pflicht</b> (Art. 6 Abs. 1 lit. c DSGVO): soweit wir Daten aufbewahren müssen.</li>
+    <li><b>Vertrag</b> (Art. 6 Abs. 1 lit. b DSGVO): die App und ihre Funktionen, also dein Konto, dein Mentor, eure Gespräche und dass wir sie dafür an die KI-Dienste geben, Erinnerungen, Ziele, Benachrichtigungen, dein Abo, deine Käufe und deine Gesprächszeit.</li>
+    <li><b>Ausdrückliche Einwilligung</b> (Art. 9 Abs. 2 lit. a DSGVO): besonders geschützte Angaben, etwa zu deiner Gesundheit oder deinem Glauben, die du deinem Mentor erzählst (Abschnitt 4). Du kannst sie jederzeit für die Zukunft widerrufen.</li>
+    <li><b>Berechtigtes Interesse</b> (Art. 6 Abs. 1 lit. f DSGVO): Absturzberichte, Server-Protokolle, Sicherheit und Schutz vor Missbrauch, etwa die täglichen Grenzen für Anrufe, und der Betrieb dieser Website.</li>
+    <li><b>Rechtliche Pflicht</b> (Art. 6 Abs. 1 lit. c DSGVO): der Nachweis deiner Einwilligung (Art. 7 Abs. 1 DSGVO) und Daten, die wir aufbewahren müssen.</li>
   </ul>
 
-  <h2>7. Wie lange wir Daten speichern</h2>
-  <p>Solange dein Konto besteht. Löschst du einzelne Einträge, etwa eine Erinnerung, sind sie sofort gelöscht. „Konto und Daten löschen“ in der App löscht dein Konto und alle zugehörigen Daten sofort aus unserer Datenbank; Sicherungskopien laufen danach planmäßig ab. Einmal pro Woche räumt der Server automatisch gemerkte Erinnerungen auf: er fasst doppelte zusammen und entfernt veraltete. Was du selbst angelegt oder beim Einrichten gesagt hast, bleibt dabei unberührt. Kaufdaten bei Apple und RevenueCat bleiben nach deren Bedingungen und gesetzlichen Pflichten erhalten; auf Wunsch löschen wir auch deinen Eintrag bei RevenueCat.</p>
+  <h2>8. Wie lange wir Daten speichern</h2>
+  <p>Wir speichern deine Daten, solange dein Konto besteht. Löschst du einzelne Einträge, etwa eine Erinnerung oder ein Gespräch, sind sie sofort gelöscht. Löschst du nur die App, bleibt dein Konto bestehen, weil die Anmeldung im Schlüsselbund deines iPhones liegt. Um es zu löschen, wähl unter Mind „Konto und Daten löschen“ (oder „KI-Zustimmung widerrufen“). Das löscht dein Konto und alle zugehörigen Daten sofort aus unserer Datenbank, auch den Nachweis deiner Zustimmung. Sicherungskopien der Datenbank legt Supabase je nach Tarif an und löscht sie nach dessen Frist; unser derzeitiger Tarif legt keine an.</p>
+  <p>Nach jedem Gespräch ergänzt der Mentor seine Erinnerungen und schreibt bestehende um, wenn sich etwas geändert hat, etwa wenn du erzählst, dass du eine Zusage erledigt hast. Das kann auch Einträge betreffen, die du selbst angelegt hast; du siehst jede Erinnerung in der App und kannst sie ändern oder löschen. Einmal pro Woche räumt der Server zusätzlich die Erinnerungen auf, die er sich selbst gemerkt hat: Er fasst doppelte zusammen, entfernt veraltete und Zusagen, die mehr als 30 Tage überfällig sind, und passt an, wie wichtig sie sind. Was du selbst angelegt oder beim Einrichten gesagt hast, bleibt dabei unberührt.</p>
+  <p>Wie lange Server-Protokolle, Benachrichtigungstexte und die KI-Dienste Daten aufbewahren, steht in Abschnitt 2 und 3. Kaufdaten bei Apple und RevenueCat bleiben nach deren Bedingungen und gesetzlichen Pflichten erhalten; auf Wunsch löschen wir auch deinen Eintrag bei RevenueCat.</p>
 
-  <h2>8. Deine Rechte</h2>
+  <h2>9. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und auf Widerruf einer Einwilligung (Art. 7 Abs. 3). <b>Einer Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation jederzeit widersprechen (Art. 21 DSGVO).</b></p>
-  <p>Vieles geht direkt in der App: Erinnerungen ansehen, ändern und löschen; „Deine Daten exportieren“ gibt dir alles, was wir über dich gespeichert haben, als Datei; „Konto und Daten löschen“ entfernt alles. Für alles andere genügt eine E-Mail an <a href="mailto:felix@felixgerlach.com">felix@felixgerlach.com</a>. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel in dem Land, in dem du wohnst.</p>
+  <p>Vieles geht direkt in der App: Erinnerungen und Ziele ansehen, ändern und löschen, Gespräche löschen und deine Zustimmung zur KI widerrufen. „Deine Daten exportieren“ gibt dir deine Daten als Datei: Profil, Mentor, Gespräche, Erinnerungen, Ziele, Reflexionen, Missionen, Benachrichtigungstexte, Fortschritt, Abo, Gesprächszeit, Käufe, Nutzung, Absturzberichte, den Nachweis deiner Zustimmung und deine Anmeldedaten (wie du angemeldet bist, gegebenenfalls deine E-Mail-Adresse, wann dein Konto angelegt wurde und wann du dich zuletzt angemeldet hast). Nicht enthalten sind die Embeddings, die wir aus deinen Erinnerungen berechnen, und die technischen Angaben zu deiner aktuellen Anmeldung (IP-Adresse, Gerät); beides bekommst du auf Anfrage per E-Mail. „Konto und Daten löschen“ entfernt alles.</p>
+  <p>Für alles andere genügt eine E-Mail an <a href="mailto:felix@felixgerlach.com">felix@felixgerlach.com</a>; deine Adresse und deine Nachricht nutzen wir nur, um dir zu antworten. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel in dem Land, in dem du wohnst.</p>
 
-  <h2>9. Keine Werbung, kein Tracking</h2>
+  <h2>10. Keine Werbung, kein Tracking</h2>
   <p>Die App enthält keine Werbe- oder Analyse-Software von Dritten, liest keine Werbe-ID aus und verfolgt dich nicht über andere Apps oder Websites. Wir verkaufen deine Daten nicht und geben sie nicht für Werbung weiter.</p>
 
-  <h2>10. Sicherheit</h2>
-  <p>Alle Verbindungen sind verschlüsselt. In unserer Datenbank gehört jeder Eintrag einem Konto, und Zugriffsregeln sorgen dafür, dass nur dieses Konto ihn lesen kann. Die Schlüssel für die KI-Dienste liegen nur auf unserem Server, nie in der App.</p>
+  <h2>11. Sicherheit</h2>
+  <p>Alle Verbindungen sind verschlüsselt. In unserer Datenbank gehört jeder Eintrag einem Konto, und Zugriffsregeln sorgen dafür, dass die App nur die Einträge deines Kontos lesen kann. Unser Server und wir als Betreiber haben Zugriff, soweit Betrieb, Fehlersuche und Support es erfordern; deine Gespräche lesen wir nicht ohne Anlass. Die Schlüssel für die KI-Dienste liegen nur auf unserem Server, nie in der App; für einen Anruf bekommt die App nur Zugänge, die nach wenigen Minuten verfallen.</p>
 
-  <h2>11. Mindestalter</h2>
-  <p>Die App richtet sich an Personen ab 16 Jahren.</p>
+  <h2>12. Mindestalter</h2>
+  <p>Die App richtet sich an Personen ab 16 Jahren. Bist du jünger, nutze sie bitte nicht. Erfahren wir, dass ein Konto einer Person unter 16 gehört, löschen wir es mit allen Daten.</p>
 
-  <h2>12. Änderungen</h2>
-  <p>Wir passen diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Die aktuelle Fassung steht immer unter dieser Adresse.</p>
+  <h2>13. Diese Website</h2>
+  <p>Diese Seiten liegen bei GitHub Pages (GitHub, Inc., USA). Rufst du sie auf, verarbeitet GitHub deine IP-Adresse, um die Seite auszuliefern, und speichert sie nach eigenen Angaben in Protokollen, um seinen Dienst zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Wir selbst setzen hier keine Cookies, kein Tracking und keine Schriften oder anderen Inhalte von fremden Servern ein.</p>
 
-  <footer>Super Mentor AI: Life Coach, ein Angebot der FG Advisory FZ-LLC. Stand: 6. Dezember 2026.</footer>
+  <h2>14. Änderungen</h2>
+  <p>Wir passen diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Die aktuelle Fassung steht immer unter dieser Adresse. Ändert sich, wozu du in der App zugestimmt hast, fragen wir dich dort erneut.</p>
+
+  <footer>Super Mentor AI: Life Coach, ein Angebot der FG Advisory FZ-LLC. Stand: 10. Dezember 2026.</footer>
 </div></div>
 </main>
 
 <main data-lang="en" hidden>
 <div class="band wrap">
   <h1>Privacy Policy</h1>
-  <p class="lead">For the app “Super Mentor AI: Life Coach”. Last updated: December 6, 2026.</p>
+  <p class="lead">For the app “Super Mentor AI: Life Coach” and this website. Last updated: 10 December 2026.</p>
   <ul class="short">
-    <li>What you write and say in the app is stored on servers in Frankfurt, so your mentor knows you.</li>
-    <li>For each answer, what’s needed goes to AI services that process it only for that answer.</li>
+    <li>What you write and say in the app is stored on servers in Ireland (EU), so your mentor knows you.</li>
+    <li>For each answer, what’s needed goes to OpenAI and ElevenLabs in the US, but only once you’ve agreed in the app.</li>
     <li>No ads, no tracking, no selling of your data.</li>
-    <li>You can view, change and export everything in the app, and delete it with your account.</li>
+    <li>You can delete memories, goals and conversations in the app, export everything, and delete it all with your account.</li>
   </ul>
   <div class="route" aria-label="Where your data goes">
-    <div class="stop"><b>Your iPhone</b><span>Dictation on the device, notifications scheduled locally</span></div>
-    <div class="stop hub"><b>Our server</b><span>Supabase in Frankfurt: account, conversations, memories, goals</span></div>
-    <div class="stop"><b>AI services</b><span>via Vercel AI Gateway: OpenAI for text and listening, ElevenLabs for the voice</span></div>
+    <div class="stop"><b>Your iPhone</b><span>Dictation on the device or through Apple, notifications scheduled locally, calls straight through the AI gateway</span></div>
+    <div class="stop hub"><b>Our server</b><span>Supabase in Ireland (EU): account, conversations, memories, goals</span></div>
+    <div class="stop"><b>AI services</b><span>only after you agree, through Vercel’s AI Gateway: OpenAI for text and listening, ElevenLabs for the voice</span></div>
   </div>
-  <div class="side"><b>Purchases</b><span>Apple handles payment; RevenueCat only tells us whether your subscription is active.</span></div>
+  <div class="side"><b>Purchases</b><span>Apple handles payment; RevenueCat tells us what you bought, when, and at what price.</span></div>
 </div>
 
 <div class="band wrap"><div class="text">
   <h2>1. Controller</h2>
-  <p>The controller responsible for processing your data in the app is:<br>
+  <p>The controller responsible for processing your data in the app and on this website is:<br>
   FG Advisory FZ-LLC<br>
   FDRK6373 Compass Building, Al Shohada Road<br>
   Al Hamra Industrial Zone-FZ<br>
@@ -197,73 +230,101 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-
 
   <h2>2. What we process and why</h2>
   <h3>Account</h3>
-  <p>On first launch the app creates an anonymous account with a random identifier. You don’t need a name or email address. If you sign in with Apple, Apple gives us an identifier and the email address you choose to share, which can be an Apple relay address. That way your data stays yours, even on a new device.</p>
+  <p>On first launch the app creates an anonymous account with a random identifier. You don’t need a name or email address. If you sign in with Apple, Apple gives us an identifier we recognise your account by; that way your data stays yours, even on a new device. The app asks for neither your name nor your email address when you do; only if Apple sends an email address anyway is it stored with your account. Your account also records how you’re signed in, when it was created and when you last signed in.</p>
   <h3>What you tell your mentor</h3>
-  <p>Your name and your answers during setup (your aim, your situation, what gets in your way), your mentor’s minds and settings, your conversations and their summaries, goals, reflections, missions and your progress (streak, XP, level). From conversations your mentor keeps memories; anything it only infers is marked as inferred, never as fact. So it can find the memories that fit a question, we compute a series of numbers (an embedding) from each memory’s text. This is the core of the app: a mentor who knows you and your goals.</p>
+  <p>Your name and your answers during setup (your aim, your situation, what gets in your way), your mentor’s minds, settings and voice, your conversations and their summaries, goals, reflections, missions and your progress (streak, XP, level). From conversations your mentor keeps memories; anything it only infers, such as a pattern in how you act, is marked as inferred, never as fact. It builds personal answers, missions, reflection questions and notification texts on them. The GDPR calls this profiling; no automated decision with legal or similarly significant effects on you is made. So your mentor can find the memories that fit a question, we compute a series of numbers (an embedding) from each memory’s text. We also compute one from your question and from your goals to find fitting memories and ideas from the minds; those we don’t store. This is the core of the app: a mentor who knows you and your goals.</p>
   <h3>Sensitive topics</h3>
-  <p>What you share may touch on your health, beliefs or other specially protected areas. We process such information only because and as far as you share it yourself, and only to answer you and keep supporting you. You decide what you share and can delete it at any time.</p>
-  <h3>Voice</h3>
-  <p>Dictation with the microphone button turns your speech into text using Apple’s speech recognition, on the device where your iPhone supports it, otherwise through Apple’s servers. In voice calls your voice goes live through the AI gateway to OpenAI; the answer goes as text to ElevenLabs, which speaks it. We don’t store recordings, only the transcript of the conversation.</p>
+  <p>What you share may touch on your health, beliefs or other specially protected areas. We process such information only with your explicit consent, which you give in the app (section 4), and only to answer you and keep supporting you. You decide what you share. You can delete conversations, memories and goals one by one at any time. If you delete a conversation, memories your mentor learned from it stay until you delete them under Mind. Your answers during setup and your answers to reflection questions can’t be deleted one by one in the app; we do that on request by email, and they go entirely with your account.</p>
+  <h3>Voice and calls</h3>
+  <p>Dictation with the microphone button turns your speech into text using Apple’s speech recognition, on the device where your iPhone supports it, otherwise through Apple’s servers; Apple then processes it under its own privacy policy. In voice calls the app connects straight to Vercel’s AI Gateway: your voice goes live to OpenAI, and your mentor’s answers go as text to ElevenLabs, which speaks them (section 3). For the voice sample during setup, ElevenLabs speaks a greeting with your first name. We don’t store recordings, only the transcript of the conversation. The app uses the microphone only if you allow it in iOS.</p>
   <h3>Notifications</h3>
-  <p>The app schedules notifications on your iPhone. Our server writes their texts once a day for the next seven days, based on your goals and memories. You can turn them off in the app or in iOS Settings.</p>
-  <h3>Subscription</h3>
-  <p>Payment runs through Apple; we never see your payment details. RevenueCat manages subscription status for us and receives your account identifier and Apple’s purchase data for that. We store whether Pro is active, which plan you have, when it ends and whether it was a test purchase.</p>
-  <h3>Usage counts</h3>
-  <p>For the limits of free access we count your requests: kind (for example chat or call), AI model used, amount and time.</p>
+  <p>The app schedules notifications on your iPhone if you allow them in iOS. Our server writes their texts once a day for the next seven days, based on your goals, commitments, missions, reflection questions and the summaries of your recent conversations, and stores them in your account; it deletes texts older than 30 days whenever it writes new ones. They may mention your first name and your plans, and depending on your iOS settings they appear on the lock screen. That’s why we instruct the AI to leave health, relationships and money out of them. You can turn them off in the app or in iOS Settings.</p>
+  <h3>Subscription and purchases</h3>
+  <p>Payment runs through Apple; we never see your payment details. RevenueCat manages subscriptions and extra talk time you buy for us and receives your account identifier and Apple’s purchase data for that. The app also sends RevenueCat technical details: a device identifier that Apple gives all apps from one developer on your iPhone, your device model, iOS and app version, your language settings and the country of your App Store account; your IP address is involved too. RevenueCat also uses the purchase data for overviews that only we see.</p>
+  <p>For each purchase RevenueCat tells us the product, the time of purchase, the period, the App Store transaction number, the price and the share of tax and Apple’s commission. We store whether Pro is active, which plan you have, when you bought it, when it ends and whether it was a test purchase. We use price, tax and commission to work out your talk time; we don’t store the price itself. If you buy extra minutes, we store the pack, Apple’s transaction number, the amount credited, the time, whether it was a test purchase and whether Apple refunded it. With every purchase the app gives Apple your random account identifier so the purchase can be matched to your account; Apple stores it with your purchase.</p>
+  <h3>Talk time</h3>
+  <p>Every call to an AI model costs us money. So for every account, free or Pro, we store for each call the kind (for example chat, council, voice call, memories or notification texts), the model used, the amount, the time and what it cost us. From that we work out your talk time: a small weekly allowance when free; with Pro, for each billing period a share of what your subscription earns us after tax and Apple’s commission, plus any minutes you buy. For this we store with your account the start and end of the period, your allowance, how much of it is used, your credit from extra minutes and whether you have Pro. We also use it to limit how many calls and voice samples are possible per day, to prevent abuse.</p>
   <h3>Crash reports</h3>
-  <p>If the app crashes or hangs, iOS hands it a report on the next launch (Apple MetricKit), which it sends to our server: app and iOS version, device model and the code locations involved. They contain nothing from your conversations. We use them to find and fix bugs.</p>
+  <p>If the app crashes or hangs, iOS hands it a report on the next launch (Apple MetricKit), which it sends to our server: the time, the kind of error, app and iOS version, device model, the code locations involved and other technical details from Apple, such as the region setting and Low Power Mode. They contain nothing from your conversations. We store the report with your account and use it to find and fix bugs. Until it reaches our server, it stays on your iPhone.</p>
   <h3>Server logs</h3>
-  <p>Every request to our server technically involves your IP address, the time and the function called. These serve operation and security and are deleted automatically after a short time.</p>
+  <p>Every request to our server makes Supabase log your IP address, the approximate location it implies (such as country and city), the app and device details in the request, the time and the function called, and for sign-ins also your account identifier and, if there is one, your email address. These logs serve operation and security. Supabase deletes them automatically after the period our plan provides, currently one day. For your sign-in, Supabase also stores the IP address and device details of your current session for as long as it lasts; both are deleted with your account. The app also sends your iPhone’s time zone and the app’s language, so your day counts correctly and your mentor answers in your language; of these, only the language is stored, in the record of your consent (section 4).</p>
+  <h3>On your iPhone</h3>
+  <p>So the app starts instantly, it keeps on your iPhone a copy of your mentor and your setup answers, your settings, the texts of scheduled notifications, crash reports not yet sent and your sign-in (in the Keychain). If you delete your account, the app removes your mentor, your answers and the notification texts from the device. A file you export is placed in a temporary folder that iOS clears by itself.</p>
+  <h3>What is optional</h3>
+  <p>No law requires you to give us anything. Without your consent and your messages your mentor can’t answer; your name and your setup answers are optional, and without them its answers are just less personal.</p>
 
   <h2>3. How the AI’s answers are made</h2>
-  <p>The app itself never talks to an AI. It sends your message to our server, which gathers what your mentor needs for a good answer (relevant memories, your goals, the conversation so far) and sends it through Vercel’s AI Gateway to OpenAI. The answer comes back to you and is stored in your account. Summaries, memories, reflection questions, missions and notification texts are made the same way.</p>
-  <p>The AI services process this data only to produce the answer in question. Our requests to OpenAI are set so that OpenAI does not store responses for later retrieval. According to OpenAI, data sent through its API is not used to train its models and is kept for at most 30 days to detect abuse.</p>
+  <p>For written messages the app doesn’t talk to an AI itself. It sends your message to our server, which gathers what your mentor needs for a good answer (relevant memories, your goals, the conversation so far) and sends it through Vercel’s AI Gateway to OpenAI. The answer comes back to you and is stored in your account. Summaries, memories, reflection questions, missions, your mentor’s first words after setup and notification texts are made the same way; for all of this, OpenAI is the only AI service. Our server also computes the embeddings through the gateway with a model by OpenAI.</p>
+  <p>In voice calls the app gets access tokens from our server that expire within minutes and uses them to connect straight to Vercel’s AI Gateway; Vercel sees your iPhone’s IP address. Here too our server gathers what your mentor needs to know for the call: your name, your aim and situation, your goals and commitments, relevant memories, summaries of your recent conversations and the latest messages of the chat you call from. The app sends these instructions through the gateway to OpenAI, along with your voice, live. OpenAI listens, writes down what was said as text and answers. The app sends the answer as text through the gateway to ElevenLabs, which speaks it. ElevenLabs never receives your voice itself.</p>
+  <p><b>Vercel</b> forwards the requests. According to Vercel, the AI Gateway doesn’t keep their content; technical details such as model, amount, cost and duration are kept by Vercel for up to 30 days.</p>
+  <p><b>OpenAI:</b> Our requests are set so that OpenAI doesn’t store responses for later retrieval. According to OpenAI, data sent through its API is not used to train its models and is kept for up to 30 days to detect abuse, longer only where the law requires it or it is needed to protect against abuse.</p>
+  <p><b>ElevenLabs</b> receives only text it is to speak: in calls, your mentor’s answers, which may contain your first name and things you shared, and in the voice sample during setup, the greeting with your first name. Speech runs on Vercel’s own access to ElevenLabs, not on a contract between us and ElevenLabs. ElevenLabs therefore processes these texts as Vercel’s provider under its own terms and its <a href="https://elevenlabs.io/privacy-policy">privacy policy</a>. Under those, ElevenLabs may store texts and generated speech and use them to improve its services and models; we currently can’t guarantee that it doesn’t do so with our requests.</p>
 
-  <h2>4. Service providers</h2>
-  <p>These providers process data on our behalf and on our instructions (Art. 28 GDPR). For the App Store, payment and Sign in with Apple, Apple acts under its own responsibility and privacy policy.</p>
+  <h2>4. Your consent to the use of AI</h2>
+  <p>Before anything of yours goes to the AI services for the first time, the app asks you on a screen of its own. During setup it comes after you choose your mentor and before the first question about you; if you used the app before, it appears on the next launch. It looks like this:</p>
+  <div class="consent" role="group" aria-label="The screen in the app">
+    <b>Your mentor uses AI</b>
+    <p>What you write and say to it, including sensitive things like your health, goes to OpenAI and ElevenLabs in the US so it can answer you.</p>
+    <span class="btn primary">Agree</span>
+    <span class="btn">Not now</span>
+    <small>You can withdraw anytime · <span>Privacy</span></small>
+  </div>
+  <p>By tapping “Agree” you give two things: your explicit consent that we also process specially protected information such as your health when you tell your mentor about it (Art. 9(2)(a) GDPR), and your permission to share what you tell it with OpenAI and ElevenLabs through Vercel for this, as section 3 describes. Whether you agree is your free choice. If you tap “Not now”, nothing goes to the AI services, and the app tells you: “Without your consent, your mentor can’t answer. Nothing has been sent.” “Back” takes you back to the question. The AI is the core of the app: without your consent our server refuses every request that would send something to the AI services.</p>
+  <p>We keep a record of your consent: which version of the text you saw, when you agreed, the language the app showed it in and the app version. It stays for as long as your account exists.</p>
+  <p><b>You can withdraw</b> your consent at any time in the app under Mind → Privacy → “Withdraw AI consent”, or by emailing us. Without your consent your mentor can’t work, and data that rests on it must be deleted. That’s why withdrawing deletes your account and all its data. The app first offers to export your data (“Export my data first”); “Withdraw and delete” then deletes everything, and “Cancel” leaves everything as it is. What happened before you withdrew stays lawful (Art. 7(3) GDPR). It doesn’t end a subscription with Apple; you cancel that in your Apple Account settings.</p>
+
+  <h2>5. Service providers</h2>
+  <p>Supabase, Vercel and RevenueCat process data on our behalf and on our instructions (Art. 28 GDPR). We reach OpenAI and ElevenLabs through Vercel; the data that goes to them is covered by their own terms and privacy policies (section 3). For the App Store, payment, Sign in with Apple and speech recognition for dictation, Apple acts under its own responsibility and privacy policy.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Provider</th><th>Purpose</th><th>Based in</th></tr></thead>
     <tbody>
-      <tr><td>Supabase</td><td>Database, sign-in, server functions</td><td>USA, servers in Frankfurt</td></tr>
-      <tr><td>Vercel</td><td>AI gateway that forwards requests to the AI services</td><td>USA</td></tr>
-      <tr><td>OpenAI</td><td>Answers, listening in calls, embeddings</td><td>USA</td></tr>
+      <tr><td>Supabase</td><td>Database, sign-in, server functions</td><td>Singapore, USA; servers in Ireland (EU)</td></tr>
+      <tr><td>Vercel</td><td>AI gateway: forwards requests to OpenAI and ElevenLabs; in calls your iPhone connects to it directly</td><td>USA</td></tr>
+      <tr><td>OpenAI</td><td>Answers, summaries, memories, notification texts, embeddings, listening in calls</td><td>USA</td></tr>
       <tr><td>ElevenLabs</td><td>Voice in calls and in the voice sample during setup</td><td>USA</td></tr>
-      <tr><td>RevenueCat</td><td>Subscription management</td><td>USA</td></tr>
-      <tr><td>Apple</td><td>App Store, payment, Sign in with Apple, speech recognition, crash reports</td><td>Ireland, USA</td></tr>
+      <tr><td>RevenueCat</td><td>Subscriptions and extra talk time</td><td>USA</td></tr>
+      <tr><td>Apple</td><td>App Store, payment, Sign in with Apple, speech recognition for dictation, crash reports</td><td>Ireland, USA</td></tr>
     </tbody>
   </table></div>
 
-  <h2>5. Transfers outside the EU</h2>
-  <p>Your data is stored on servers in Frankfurt. We ourselves are based in the United Arab Emirates and access it from there as far as operation and support require. Some providers are based in the USA. We base such transfers on the European Commission’s adequacy decision for the EU-US Data Privacy Framework where the provider is certified under it, and otherwise on the European Commission’s standard contractual clauses (Art. 46 GDPR).</p>
+  <h2>6. Transfers outside the EU</h2>
+  <p>Your data is stored in a Supabase database in Ireland (EU); the server functions the app calls run there too. Supabase itself is based in Singapore, with support from the USA; Vercel, OpenAI, ElevenLabs and RevenueCat are based in the USA. The AI services may also process your requests in other countries, because Vercel picks the data centre by availability. We base transfers to the USA on the European Commission’s adequacy decision for the EU-US Data Privacy Framework where the provider is certified under it, and otherwise, as with Supabase in Singapore, on the European Commission’s standard contractual clauses (Art. 46(2)(c) GDPR). We’ll send you a copy of the standard contractual clauses on request.</p>
+  <p>We ourselves are based in the United Arab Emirates and access your data from there as far as operation and support require. There is no European Commission adequacy decision for the Emirates. Only we, as the controller, access your data there, and the GDPR applies to us there too.</p>
 
-  <h2>6. Legal bases</h2>
+  <h2>7. Legal bases</h2>
   <ul class="plain">
-    <li><b>Contract</b> (Art. 6(1)(b) GDPR): the app and its features, your account, your subscription.</li>
-    <li><b>Consent</b> (Art. 6(1)(a), Art. 9(2)(a) GDPR): specially protected information you share yourself; microphone and notifications you allow in iOS. You can withdraw consent at any time for the future, for example by deleting the information or revoking the permission in iOS.</li>
-    <li><b>Legitimate interests</b> (Art. 6(1)(f) GDPR): crash reports, server logs, security and protection against abuse.</li>
-    <li><b>Legal obligation</b> (Art. 6(1)(c) GDPR): where we are required to keep data.</li>
+    <li><b>Contract</b> (Art. 6(1)(b) GDPR): the app and its features, that is your account, your mentor, your conversations and passing them to the AI services for that, memories, goals, notifications, your subscription, your purchases and your talk time.</li>
+    <li><b>Explicit consent</b> (Art. 9(2)(a) GDPR): specially protected information, such as about your health or beliefs, that you tell your mentor (section 4). You can withdraw it at any time for the future.</li>
+    <li><b>Legitimate interests</b> (Art. 6(1)(f) GDPR): crash reports, server logs, security and protection against abuse, such as the daily limits on calls, and running this website.</li>
+    <li><b>Legal obligation</b> (Art. 6(1)(c) GDPR): the record of your consent (Art. 7(1) GDPR) and data we are required to keep.</li>
   </ul>
 
-  <h2>7. How long we keep data</h2>
-  <p>As long as your account exists. If you delete single entries, such as a memory, they are deleted at once. “Delete account and data” in the app deletes your account and all its data from our database immediately; backups then expire on schedule. Once a week the server tidies memories it kept automatically: it merges duplicates and removes outdated ones. What you created yourself or said during setup is never touched. Purchase data at Apple and RevenueCat is kept under their terms and legal obligations; on request we also delete your record at RevenueCat.</p>
+  <h2>8. How long we keep data</h2>
+  <p>We keep your data for as long as your account exists. If you delete single entries, such as a memory or a conversation, they are deleted at once. Deleting only the app keeps your account, because your sign-in is stored in your iPhone’s Keychain. To delete it, choose “Delete account and data” (or “Withdraw AI consent”) under Mind. That deletes your account and all its data from our database immediately, including the record of your consent. Supabase makes database backups depending on the plan and deletes them after that plan’s period; our current plan makes none.</p>
+  <p>After each conversation your mentor adds memories and rewrites existing ones when something has changed, for example when you say you’ve kept a commitment. This can include entries you created yourself; you can see every memory in the app and change or delete it. Once a week the server also tidies the memories it kept by itself: it merges duplicates, removes outdated ones and commitments more than 30 days overdue, and adjusts how important they are. What you created yourself or said during setup is never touched in this tidy-up.</p>
+  <p>How long server logs, notification texts and the AI services keep data is described in sections 2 and 3. Purchase data at Apple and RevenueCat is kept under their terms and legal obligations; on request we also delete your record at RevenueCat.</p>
 
-  <h2>8. Your rights</h2>
+  <h2>9. Your rights</h2>
   <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to withdraw consent (Art. 7(3)). <b>You may object at any time, on grounds relating to your particular situation, to processing based on legitimate interests (Art. 21 GDPR).</b></p>
-  <p>Much of this works right in the app: view, change and delete memories; “Export your data” gives you everything we store about you as a file; “Delete account and data” removes it all. For anything else, an email to <a href="mailto:felix@felixgerlach.com">felix@felixgerlach.com</a> is enough. You can also complain to a data protection authority, for example in the country where you live.</p>
+  <p>Much of this works right in the app: view, change and delete memories and goals, delete conversations and withdraw your consent to AI. “Export your data” gives you your data as a file: profile, mentor, conversations, memories, goals, reflections, missions, notification texts, progress, subscription, talk time, purchases, usage, crash reports, the record of your consent and your sign-in data (how you’re signed in, your email address if there is one, when your account was created and when you last signed in). It leaves out the embeddings we compute from your memories and the technical details of your current sign-in (IP address, device); you can have both on request by email. “Delete account and data” removes it all.</p>
+  <p>For anything else, an email to <a href="mailto:felix@felixgerlach.com">felix@felixgerlach.com</a> is enough; we use your address and message only to reply to you. You can also complain to a data protection authority, for example in the country where you live.</p>
 
-  <h2>9. No ads, no tracking</h2>
+  <h2>10. No ads, no tracking</h2>
   <p>The app contains no third-party advertising or analytics software, doesn’t read any advertising identifier and doesn’t track you across other apps or websites. We don’t sell your data or share it for advertising.</p>
 
-  <h2>10. Security</h2>
-  <p>All connections are encrypted. In our database every entry belongs to one account, and access rules make sure only that account can read it. The keys for the AI services live only on our server, never in the app.</p>
+  <h2>11. Security</h2>
+  <p>All connections are encrypted. In our database every entry belongs to one account, and access rules make sure the app can read only the entries of your account. Our server and we as the operator have access as far as operation, troubleshooting and support require; we don’t read your conversations without cause. The keys for the AI services live only on our server, never in the app; for a call the app only gets access tokens that expire within minutes.</p>
 
-  <h2>11. Minimum age</h2>
-  <p>The app is intended for people aged 16 and over.</p>
+  <h2>12. Minimum age</h2>
+  <p>The app is intended for people aged 16 and over. If you are younger, please don’t use it. If we learn that an account belongs to someone under 16, we delete it with all its data.</p>
 
-  <h2>12. Changes</h2>
-  <p>We update this policy when the app or the law changes. The current version is always at this address.</p>
+  <h2>13. This website</h2>
+  <p>These pages are hosted on GitHub Pages (GitHub, Inc., USA). When you visit them, GitHub processes your IP address to deliver the page and, according to GitHub, logs it to keep its service secure (Art. 6(1)(f) GDPR). We ourselves use no cookies, no tracking and no fonts or other content from other servers here.</p>
 
-  <footer>Super Mentor AI: Life Coach, provided by FG Advisory FZ-LLC. Last updated: December 6, 2026.</footer>
+  <h2>14. Changes</h2>
+  <p>We update this policy when the app or the law changes. The current version is always at this address. If what you agreed to in the app changes, we’ll ask you there again.</p>
+
+  <footer>Super Mentor AI: Life Coach, provided by FG Advisory FZ-LLC. Last updated: 10 December 2026.</footer>
 </div></div>
 </main>
 
